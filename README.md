@@ -64,3 +64,25 @@ bun run dev        # http://localhost:5360
 bun run typecheck
 bun run build
 ```
+
+## Deploy to Vercel
+
+The site is deployed on Vercel from the private GitHub repo. Every push to
+`main` deploys automatically.
+
+- `vercel.json` sets the build command (`npm run build`) and the output folder
+  (`dist/client`).
+- When the `VERCEL` environment variable is set, `vite.config.ts` skips the
+  Cloudflare plugin and builds the static site to `dist/client` with base `/`.
+- The API routes live in `api/` as Vercel Functions: `api/subscribe.mjs`,
+  `api/enrol.mjs`, and `api/health.mjs`. They use the same validation rules as
+  the forms (`api/_validate.mjs`).
+
+To deploy a new project: import the repo at https://vercel.com/new, keep the
+settings from `vercel.json`, and click **Deploy**. No environment variables are
+needed.
+
+To use a custom domain: open the project in Vercel, go to **Settings →
+Domains**, add the domain, then create the DNS records shown there at your
+registrar (an `A` record for the apex domain and a `CNAME` record for `www`).
+Vercel issues the HTTPS certificate automatically.
