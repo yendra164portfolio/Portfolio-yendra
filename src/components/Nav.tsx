@@ -11,7 +11,7 @@ import { NavIcon } from './NavIcon'
 import { Squiggle } from './Scribble'
 
 const isActive = (to: string, pathname: string, key: string) => {
-  if (key === 'lessons') return pathname.startsWith('/course/lessons')
+  if (key === 'lessons') return pathname === to || pathname.startsWith(to + '/')
   if (key === 'course') return pathname === '/course'
   return pathname === to || pathname.startsWith(to + '/')
 }

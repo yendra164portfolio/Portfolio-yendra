@@ -1,6 +1,6 @@
 # Wild Margins: creator course site
 
-A loud, playful personal site for an invented design teacher, Pip Calloway,
+A loud, playful personal site for an invented design teacher, ,
 who sells a video course. Deep teal night, highlighter inks, a torn-paper
 portrait with scribbled rings and handwritten asides, and low-poly palms, a
 pink tiger and a violet flamingo wading in a cyan wave.
@@ -10,6 +10,7 @@ pink tiger and a violet flamingo wading in a cyan wave.
 | `/` | Home: collage hero, topic ribbon, course pitch with free lessons, latest articles, testimonials, newsletter band |
 | `/course` | Course page and curriculum: five modules as accordions, progress meter, pricing seats with demo enrolment, FAQ |
 | `/course/lessons/:slug` | Lesson: demo video player (play, loading, pause, seek), notes, take-aways, mark as done, previous/next, course sidebar; paid lessons are locked until enrolled |
+| `/experience` | Pengalaman: proyek yang dikerjakan dan pengalaman PKL |
 | `/articles` | Article list with topic chips and search (kept in the URL), empty state |
 | `/articles/:slug` | Article with reading progress bar, handwritten margin notes, love and copy-link buttons, inline signup, related reads |
 | `/about` | About Pip: story, timeline, facts, contact |
@@ -54,17 +55,6 @@ Bad JSON returns 400 and unknown `/api/*` a JSON 404. Nothing is stored
 server-side: connect `/api/subscribe` to your email provider and `/api/enrol`
 to your payment provider or a D1 table. The video player is a demo; swap in
 your video host's embed.
-
-## Profile rating database
-
-The profile rating endpoints require a Cloudflare D1 database bound as `DB`.
-The schema is in `migrations/0001_profile_ratings.sql`. Create a database with
-`npx wrangler d1 create portfolio-ratings`, add the returned ID under
-`d1_databases` in `wrangler.jsonc`, then apply the migration with
-`npx wrangler d1 migrations apply portfolio-ratings --remote`.
-
-The anonymous voter ID is stored in the browser, so clearing browser data or
-switching devices allows another vote.
 
 ## Develop
 

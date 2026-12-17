@@ -7,7 +7,7 @@ import { Badge } from './Badge'
 
 export const formatDate = (iso: string) => new Date(iso + 'T12:00:00').toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })
 
-const TAG_TONE = { Warna: 'pink', Tipografi: 'yellow', 'Tata letak': 'cyan', Animasi: 'violet', Karier: 'yellow' } as const
+const TAG_TONE = { 'Frontend & Backend': 'cyan', Mobile: 'yellow', 'UI/UX': 'violet' } as const
 
 /* An article teaser: tilted cover, topic, title and excerpt. The whole card is one link. */
 export function ArticleCard({ article, tilt = 0, className, headingLevel = 'h3' }: { article: Article; tilt?: number; className?: string; headingLevel?: 'h2' | 'h3' }) {

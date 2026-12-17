@@ -1,5 +1,3 @@
-import { Mail } from 'lucide-react'
-
 import { Annotation } from '../components/Annotation'
 import { Button } from '../components/Button'
 import { Card } from '../components/Card'
@@ -7,7 +5,7 @@ import { Container } from '../components/Container'
 import { Reveal } from '../components/Reveal'
 import { SectionHeading } from '../components/SectionHeading'
 import { TornPortrait } from '../components/TornPortrait'
-import { ABOUT, HERO, SITE } from '../content'
+import { ABOUT, HERO, SITE, SOCIAL_LINKS } from '../content'
 import { IMAGES } from '../lib/images'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 
@@ -85,11 +83,17 @@ export function About() {
             </h2>
             <p className="mt-3 max-w-[520px] font-hand text-[23px] leading-snug text-cyan">{ABOUT.ctaBody}</p>
             <div className="mt-8 flex flex-wrap gap-4">
-              <Button href={`mailto:${SITE.email}`} icon={<Mail className="size-5" aria-hidden />}>
-                {SITE.email}
-              </Button>
-              <Button to="/newsletter" variant="outline">
-                {ABOUT.newsletterCta}
+              <Button
+                href={SOCIAL_LINKS.find((social) => social.platform === 'instagram')?.url ?? 'https://www.instagram.com/'}
+                icon={
+                  <svg className="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="18" rx="5" />
+                    <circle cx="12" cy="12" r="4" />
+                    <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                  </svg>
+                }
+              >
+                Instagram · @uyenxzrr
               </Button>
             </div>
           </div>

@@ -37,7 +37,7 @@ export function Jungle() {
         alt=""
         width={600}
         height={1100}
-        className="absolute bottom-[-110px] left-[3%] h-[200px] w-auto origin-bottom animate-wobble sm:h-[260px] lg:bottom-[-150px] lg:h-[330px]"
+        className="absolute bottom-[-40px] left-[3%] h-[200px] w-auto origin-bottom animate-wobble sm:bottom-[-55px] sm:h-[260px] lg:bottom-[-70px] lg:h-[290px]"
       />
       <Wave className="absolute inset-x-0 bottom-0 h-[60px] lg:h-[84px]" />
     </div>

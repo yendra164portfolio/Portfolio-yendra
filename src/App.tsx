@@ -10,6 +10,7 @@ import { About } from './pages/About'
 import { ArticlePage } from './pages/Article'
 import { Articles } from './pages/Articles'
 import { Course } from './pages/Course'
+import { Experience } from './pages/Experience'
 import { Home } from './pages/Home'
 import { LessonPage } from './pages/Lesson'
 import { Newsletter } from './pages/Newsletter'
@@ -40,6 +41,7 @@ export function App() {
                 <Route index element={<Home />} />
                 <Route path="course" element={<Course />} />
                 <Route path="course/lessons/:slug" element={<LessonPage />} />
+                <Route path="experience" element={<Experience />} />
                 <Route path="articles" element={<Articles />} />
                 <Route path="articles/:slug" element={<ArticlePage />} />
                 <Route path="about" element={<About />} />

@@ -1,23 +1,18 @@
-/*
-  Every string and all seed data for Wild Margins lives here. Change the
-  teacher, the course, the articles and the newsletter copy in this file;
-  the components only lay it out.
-*/
 import type { ImageKey } from './lib/images'
 
 export const SITE = {
   name: 'Yendra kana',
-  tagline: 'Pelajaran desain berani dari Pip Calloway',
-  teacher: 'Pip Calloway',
-  teacherFirst: 'Pip',
-  email: 'hello@wildmargins.example',
+  tagline: 'Pelajaran desain berani dari yendra',
+  teacher: 'Yendra kana',
+  teacherFirst: 'Yendra',
+  email: 'yendra960@gmail.com',
   year: 2026,
 }
 
 export type NavKey = 'course' | 'lessons' | 'articles' | 'about' | 'newsletter'
 export const NAV: { key: NavKey; label: string; to: string }[] = [
   { key: 'course', label: 'Keahlian', to: '/course' },
-  { key: 'lessons', label: 'Pengalaman', to: '/course/lessons/html' },
+  { key: 'lessons', label: 'Pengalaman', to: '/experience' },
   { key: 'articles', label: 'Karya', to: '/articles' },
   { key: 'about', label: 'Tentang saya', to: '/about' },
   { key: 'newsletter', label: 'Kontak', to: '/newsletter' },
@@ -51,12 +46,46 @@ export const HOME = {
   articlesCta: 'Semua artikel',
   quotesTitle: 'Kata mereka',
   quotes: [
-    { quote: 'Saya menghapus gradien abu-abu. Rasanya jadi sepuluh tahun lebih muda.', name: 'Ines Morrow', role: 'Desainer produk' },
-    { quote: 'Pip menyuruh saya memasang flamingo di situs bank, dan pihak bank menyukainya.', name: 'Dev Okonkwo', role: 'Pekerja lepas' },
-    { quote: 'Modul warna saja sudah menutup biaya kursus dalam satu pertemuan dengan klien.', name: 'Sara Lindqvist', role: 'Pendiri studio' },
+    { quote: 'Penjelasan teknisnya rapi dan mudah diikuti. Saya bisa memahami alur pengerjaan dari struktur tampilan sampai logika aplikasi.', name: 'Rekan proyek', role: 'Pengembang web' },
+    { quote: 'Yendra mampu mengubah kebutuhan menjadi tampilan yang jelas, responsif, dan nyaman digunakan.', name: 'Pengguna aplikasi', role: 'Kolaborator proyek' },
+    { quote: 'Struktur kodenya teratur dan komunikasinya membantu saat menyelesaikan masalah teknis bersama.', name: 'Anggota tim', role: 'Programmer' },
   ],
   newsletterTitle: 'Satu email penuh ide setiap dua minggu',
   newsletterBody: 'Satu trik, satu bedah situs, dan satu lelucon garing. Berhenti berlangganan kapan saja—aku nggak akan terlalu sedih.',
+}
+
+type ExperienceItem = { title: string; image: ImageKey; alt: string; description: string }
+
+export const EXPERIENCE: {
+  title: string
+  intro: string
+  projectsTitle: string
+  projects: ExperienceItem[]
+  internshipTitle: string
+  internship: ExperienceItem[]
+  backToSkills: string
+} = {
+  title: 'Pengalaman saya',
+  intro: 'Di sini saya membagikan proyek yang pernah saya kerjakan dan pengalaman Praktik Kerja Lapangan (PKL). Rincian ini masih sementara dan akan saya lengkapi.',
+  projectsTitle: 'Proyek yang saya kerjakan',
+  projects: [
+    {
+      title: 'Proyek pengembangan web',
+      image: 'coverCourse',
+      alt: 'Ilustrasi teknologi web dan keahlian pengembangan',
+      description: 'Bagian ini akan saya lengkapi dengan nama proyek, tujuan, fitur yang saya kerjakan, teknologi yang digunakan, dan hasil akhirnya.',
+    },
+  ],
+  internshipTitle: 'Pengalaman PKL',
+  internship: [
+    {
+      title: 'Praktik Kerja Lapangan',
+      image: 'portrait',
+      alt: 'Potret Yendra',
+      description: 'Bagian ini akan saya lengkapi dengan nama tempat PKL, periode, tugas yang dikerjakan, teknologi yang digunakan, dan hal yang saya pelajari.',
+    },
+  ],
+  backToSkills: 'Kembali ke daftar keahlian',
 }
 
 /* ------------------------------------------------------------------ Course */
@@ -155,11 +184,10 @@ export const COURSE = {
   lockedLabel: 'Terkunci',
   doneLabel: 'Selesai',
   pricingTitle: 'Pilih gantengan mana',
-  faqTitle: 'Pertanyaan yang sering diajukan',
+  faqTitle: 'Pertanyaan tentang keahlian saya',
   enrolledNote: 'Kamu sudah terdaftar. Semua pelajaran terbuka.',
   enrolledButton: 'Sudah terdaftar',
   startCta: 'Mulai pelajaran pertama',
-  featuredBadge: 'Paling disukai',
   facts: (lessons: number, modules: number, minutes: number) => [`${lessons} pelajaran`, `${modules} modul`, `${Math.floor(minutes / 60)} jam ${minutes % 60} menit video`, '4.180 peserta'],
   moduleMeta: (blurb: string) => blurb,
   enrolPlan: (plan: string) => `Daftar sekarang: ${plan}`,
@@ -180,23 +208,23 @@ export const RATING_PROFILES: { id: RatingProfileId; name: string; image: ImageK
 export const RATING_COPY = {
   title: 'Pilih profil favoritmu',
   ratingLabel: (name: string, value: number) => `Beri ${value} dari 5 bintang untuk ${name}`,
-  prompt: 'Klik bintang yang sesuai dengan pendapatmu.',
+  prompt: 'Pilih bintang sesuai pendapatmu.',
   feedback: (name: string, value: number) => {
-    if (value === 5) return `Wah, terima kasih banyak sudah memberi ${value} bintang untuk ${name}. Senang sekali kamu suka!`
-    if (value === 4) return `Terima kasih banyak, ${name}! Senang kamu memberi 4 bintang.`
+    if (value === 5) return `Wah, terima kasih banyak sudah memberi 5 bintang untuk ${name}! Senang banget kamu suka.`
+    if (value === 4) return `Makasih banyak sudah kasih 4 bintang untuk ${name}!`
     if (value === 3) return `Terima kasih sudah memberi 3 bintang untuk ${name}. Masukanmu berarti!`
-    if (value === 2) return `Terima kasih atas 2 bintangnya. ${name} akan terus belajar dan berkembang.`
-    return `Terima kasih sudah jujur memberi 1 bintang. ${name} akan menjadikannya semangat untuk terus memperbaiki diri!`
+    if (value === 2) return `Makasih sudah kasih 2 bintang untuk ${name}. Aku akan terus belajar dan berkembang.`
+    return `Terima kasih sudah jujur memberi 1 bintang untuk ${name}. Aku akan menjadikannya motivasi untuk terus memperbaiki diri!`
   },
-  localOnly: 'Rating hanya tampil di halaman ini dan tidak disimpan atau dihitung secara global.',
+  // localOnly: 'Rating hanya tampil di halaman ini dan tidak disimpan atau dihitung secara global.',
 }
 
 export const FAQ = [
-  { q: 'Apakah saya harus bisa membuat kode?', a: 'Tidak. Semua pelajaran bisa diikuti dengan alat desain apa pun. Potongan kode tersedia jika kamu membutuhkannya, dan semuanya singkat.' },
-  { q: 'Berapa lama saya bisa mengakses kursus?', a: 'Selamanya. Kamu cukup membayar sekali dan semua pembaruan berikutnya sudah termasuk.' },
-  { q: 'Apakah kursus ini cocok untuk pemula?', a: 'Kursus ini cocok untuk siapa pun yang sudah bisa membuat halaman yang rapi dan ingin membuatnya lebih berkesan.' },
-  { q: 'Bagaimana jika saya tidak menyukainya?', a: 'Kirim email dalam 30 hari dan uangmu akan saya kembalikan. Tanpa formulir dan tanpa bujukan.' },
-  { q: 'Apakah ada diskon untuk tim?', a: 'Paket Studio mencakup lima orang. Untuk tim yang lebih besar, hubungi saya agar kita bisa mencari solusinya.' },
+  { q: 'Apa fokus saya sebagai web developer?', a: 'Saya berfokus membangun website dan aplikasi web, mulai dari tampilan yang digunakan pengunjung hingga logika backend dan pengelolaan data.' },
+  { q: 'Teknologi apa yang saya gunakan?', a: 'Saya menggunakan HTML, CSS, Tailwind CSS, JavaScript, React, PHP, Laravel, Laravel Eloquent, dan MySQL. Saya juga memakai alat seperti Figma, GitHub, Composer, Docker, dan Postman.' },
+  { q: 'Apakah saya mengerjakan tampilan dan backend?', a: 'Ya. Saya mempelajari pengembangan antarmuka website sekaligus proses backend, seperti mengolah data dan menghubungkan aplikasi ke database.' },
+  { q: 'Apakah website yang saya buat bisa dibuka di ponsel?', a: 'Saya merancang tampilan agar menyesuaikan berbagai ukuran layar, sehingga konten tetap mudah dibaca dan digunakan di ponsel maupun komputer.' },
+  { q: 'Bagaimana cara melihat penjelasan setiap keahlian?', a: 'Buka kategori di bagian Keahlian, lalu pilih teknologi yang ingin kamu ketahui. Setiap teknologi memiliki penjelasan dan contoh penerapannya.' },
 ]
 
 export const ENROL = {
@@ -244,8 +272,8 @@ export type Article = {
   blocks: Block[]
 }
 
-export type ArticleTag = 'Warna' | 'Tipografi' | 'Tata letak' | 'Animasi' | 'Karier'
-export const ARTICLE_TAGS: ArticleTag[] = ['Warna', 'Tipografi', 'Tata letak', 'Animasi', 'Karier']
+export type ArticleTag = 'Frontend & Backend' | 'Mobile' | 'UI/UX'
+export const ARTICLE_TAGS: ArticleTag[] = ['Frontend & Backend', 'Mobile', 'UI/UX']
 
 const body = (lead: string, h: [string, string, string]): Block[] => [
   { type: 'p', text: lead, note: 'Aku menulis ulang pembuka ini sebelas kali.' },
@@ -262,32 +290,32 @@ const body = (lead: string, h: [string, string, string]): Block[] => [
 ]
 
 export const ARTICLES: Article[] = [
-  { slug: 'your-palette-is-too-polite', title: 'Paletmu terlalu sopan', excerpt: 'Lima warna, satu latar gelap, dan aturan kontras agar neon tetap mudah diakses.', date: '2026-10-30', minutes: 7, tag: 'Warna', cover: 'coverColour', blocks: body('Kebanyakan palet yang kutinjau seperti sedang minta maaf. Abu-abu di atas abu-abu, biru yang malu-malu, lalu satu warna aksen yang cuma muncul sekali. Mari kita ubah tanpa membuat pemeriksa kontras pusing.', ['Beri setiap warna satu fungsi', 'Membuat palet berani dalam empat langkah', 'Latihan untukmu']) },
-  { slug: 'type-with-elbows', title: 'Tipografi yang berani', excerpt: 'Memilih huruf judul yang berkarakter dan huruf isi yang tenang sebagai penyeimbang.', date: '2026-10-16', minutes: 6, tag: 'Tipografi', cover: 'coverType', blocks: body('Huruf judul seharusnya masuk ke ruangan dan membuat semua orang menoleh. Huruf isi boleh lebih tenang dan merapikan suasana. Memadukan keduanya bukan soal aturan, melainkan soal memilih pemeran.', ['Memilih huruf yang menonjol', 'Memadukan huruf dalam empat langkah', 'Latihan untukmu']) },
-  { slug: 'break-the-grid-on-purpose', title: 'Langgar kisi dengan sengaja', excerpt: 'Tata letak kolase yang terasa berantakan, tetapi tetap mudah dibaca.', date: '2026-10-02', minutes: 9, tag: 'Tata letak', cover: 'coverGrids', blocks: body('Kamu hanya bisa melanggar kisi yang benar-benar sudah dibuat. Kekacauan yang disengaja di halaman utama ini bertumpu pada dua belas kolom yang sangat teratur—dan itulah sebabnya desainnya berhasil.', ['Kerangka yang membosankan', 'Melanggar kisi dalam empat langkah', 'Latihan untukmu']) },
-  { slug: 'motion-with-manners', title: 'Animasi yang tahu batas', excerpt: 'Gerakan kecil yang menyenangkan dan cara mematikannya bagi orang yang membutuhkan tampilan tenang.', date: '2026-09-18', minutes: 5, tag: 'Animasi', cover: 'coverMotion', blocks: body('Pohon palem yang bergoyang pelan terlihat menawan. Tapi kalau pohonnya bergoyang sementara teks meluncur dari tiga arah, kepala bisa pening. Animasi juga harus tahu batas.', ['Gerakkan satu hal dalam satu waktu', 'Animasi yang nyaman dalam empat langkah', 'Latihan untukmu']) },
-  { slug: 'selling-the-flamingo', title: 'Meyakinkan klien untuk memakai flamingo', excerpt: 'Cara menawarkan ide unik kepada orang yang berhati-hati, dan satu slide yang selalu berhasil.', date: '2026-09-04', minutes: 8, tag: 'Karier', cover: 'coverCourse', blocks: body('Klien bukan tidak suka ide berani. Mereka tidak suka kejutan. Perbedaan antara flamingo yang ditolak dan yang disetujui biasanya terletak pada urutan presentasinya.', ['Mulai dari tujuannya', 'Presentasi dalam empat langkah', 'Latihan untukmu']) },
-  { slug: 'the-colour-of-night', title: 'Warna malam', excerpt: 'Mengapa aku memilih latar biru gelap alih-alih hitam, dan cara menentukan warna dasarmu.', date: '2026-08-21', minutes: 6, tag: 'Warna', cover: 'coverGrids', blocks: body('Hitam pekat membuat warna cerah terasa bergetar dengan cara yang kurang nyaman. Latar gelap dengan sedikit rona memberi warna-warna itu tempat yang lebih hangat. Situs ini dibangun di atas warna seperti itu.', ['Mengapa bukan hitam?', 'Memilih warna dasar dalam empat langkah', 'Latihan untukmu']) },
+  { slug: 'dashboard-berkat-untuk-sesama', title: 'Dashboard Berkat Untuk Sesama', excerpt: 'Dashboard administrasi untuk menampilkan klien, unit bisnis, kunjungan, statistik, dan aktivitas terbaru.', date: '2026-12-17', minutes: 7, tag: 'Frontend & Backend', cover: 'karyaDashboardKlien', blocks: body('Screenshot menampilkan dashboard administrasi yang menyajikan ringkasan data klien dan unit bisnis, grafik kunjungan, serta aktivitas terbaru dalam satu halaman.', ['Ringkasan data administrasi', 'Statistik dan grafik kunjungan', 'Daftar aktivitas terbaru']) },
+  { slug: 'dashboard-admin-elite', title: 'Dashboard Administrasi ELITE', excerpt: 'Panel admin dengan ringkasan proyek, produk, layanan, klien, grafik, dan log aktivitas.', date: '2026-12-17', minutes: 6, tag: 'Frontend & Backend', cover: 'karyaDashboardAdmin', blocks: body('Dashboard ini menampilkan informasi operasional dalam kartu ringkasan dan grafik. Navigasi disusun untuk mengelola klien, produk, proyek, layanan, dan konten.', ['Ringkasan data operasional', 'Grafik statistik', 'Navigasi pengelolaan']) },
+  { slug: 'website-elektronik', title: 'Kumpulan Tampilan Website Elektronik', excerpt: 'Rangkaian tampilan antarmuka dan alur produk pada website elektronik.', date: '2026-12-17', minutes: 6, tag: 'UI/UX', cover: 'karyaElektronik', blocks: body('Screenshot memperlihatkan rangkaian halaman dan alur antarmuka pada website elektronik, termasuk halaman utama, informasi produk, dan proses pembelian.', ['Tampilan halaman utama', 'Alur pemesanan', 'Konsistensi antarmuka']) },
+  { slug: 'tendra-office', title: 'Tendra Office', excerpt: 'Simulasi ruang kerja digital untuk memantau aktivitas dan pemantauan kelas atau tim.', date: '2026-12-17', minutes: 9, tag: 'Frontend & Backend', cover: 'karyaTendraOffice', blocks: body('Antarmuka ini menampilkan ruang kerja digital dalam bentuk isometrik, daftar aktivitas langsung, status anggota, dan log kegiatan.', ['Visualisasi ruang kerja', 'Monitor aktivitas', 'Log dan status anggota']) },
+  { slug: 'aplikasi-tugas-harian', title: 'Aplikasi Tugas Harian', excerpt: 'Tampilan aplikasi mobile untuk mencatat, mencari, dan memantau tugas harian.', date: '2026-12-17', minutes: 5, tag: 'Mobile', cover: 'karyaAplikasiTugas', blocks: body('Aplikasi mobile menampilkan daftar tugas, pencarian, filter status, serta navigasi ringkas untuk memantau pekerjaan harian.', ['Daftar dan pencarian tugas', 'Filter status', 'Navigasi aplikasi mobile']) },
+  { slug: 'taskyl', title: 'Taskyl', excerpt: 'Aplikasi pengelola tugas dengan daftar, smart lists, dan tampilan musiman yang interaktif.', date: '2026-12-17', minutes: 8, tag: 'Frontend & Backend', cover: 'karyaTaskyl', blocks: body('Taskyl menampilkan pengelolaan tugas dengan daftar pintar, tab tanggal, status tugas, dan antarmuka dengan latar ilustratif.', ['Daftar tugas', 'Smart lists', 'Pengelompokan berdasarkan tanggal']) },
 ]
 
 export const ARTICLES_PAGE = {
   kicker: 'Pengalaman saya sebagai programmer.',
   title: 'Karya saya',
-  body: 'Bacaan tentang warna, tipografi, tata letak, animasi, dan kehidupan sebagai desainer yang berani menyuarakan ide.',
-  searchLabel: 'Cari artikel',
+  body: 'Kumpulan tampilan dan karya yang menunjukkan proses pengembangan, desain antarmuka, serta penyusunan proyek portfolio.',
+  searchLabel: 'Cari karya',
   searchPlaceholder: 'Cari berdasarkan judul atau topik',
   allTags: 'Semua',
   topicsLabel: 'Topik',
   emptyTitle: 'Belum ada catatan tentang itu',
   emptyBody: 'Coba kata lain atau hapus filternya.',
   clear: 'Hapus filter',
-  count: (n: number) => `${n} artikel`,
+  count: (n: number) => `${n} karya`,
   readTime: (m: number) => `${m} menit baca`,
 }
 
 export const ARTICLE_PAGE = {
   back: 'Semua artikel',
-  like: 'Suka artikel ini',
+  like: 'Suka karya ini',
   liked: 'Kamu menyukainya',
   share: 'Salin tautan',
   copied: 'Tautan tersalin',
@@ -301,30 +329,29 @@ export const ARTICLE_PAGE = {
 
 export const ABOUT = {
   kicker: 'Tentang saya',
-  title: 'Hai, aku Pip. Aku membuat situs yang berani.',
-  intro: 'Aku sudah menjadi desainer selama empat belas tahun: bekerja di agensi, perusahaan rintisan, dan sempat menjalani masa singkat yang kurang menyenangkan di bank. Sekarang aku mengajar, menggambar harimau, dan membantu tim menemukan karakter paling berani dari merek mereka.',
+  title: 'Hai, aku Yendra. Aku suka membuat web elegan.',
+  intro: 'Aku sudah menjadi programmer selama tiga tahun: PKL di Bandung, perusahaan inixindo, dan sempat menjalani masa singkat yang kurang menyenangkan di sekolah SMK Bagimu Negeriku.',
   story: [
-    'Awalnya aku membuat situs rapi yang mudah dilupakan, sama seperti orang lain. Hasil pengujiannya baik, tetapi tak ada yang mengingatnya. Suatu malam, aku memasang gambar harimau merah muda di halaman harga milik klien sebagai lelucon. Aku lupa menghapusnya, dan konversi naik 30 persen.',
-    'Harimau itu menjadi Barry, dan Barry menjadi sebuah filosofi: web boleh menyenangkan selama tetap berfungsi. Kontras harus memadai, tombol harus besar, halaman pembayaran harus mudah ditemukan—dan tentu saja, boleh ada flamingo.',
-    'Wild Margins adalah tempatku merangkum semua yang kupelajari. Kursus ini menyajikannya secara terstruktur; artikel dan buletin emailnya seperti buku catatan yang lebih berantakan.',
+    'Awalnya aku membuat situs yang rapi tetapi mudah dilupakan. Di tengah proses belajar dan mengerjakan proyek, aku menyadari bahwa tampilan yang menarik tidak cukup kalau alurnya membingungkan atau susah digunakan.',
+    'Suatu waktu, ilustrasi orang yang sedang memancing membuatku teringat pada cara yang tenang dan sabar untuk menyelesaikan sesuatu. Seperti memancing, membuat website juga perlu menyiapkan alat, membaca situasi, mencoba, lalu menunggu sampai hasilnya tepat. Ilustrasi itu menjadi pengingat bahwa detail kecil boleh membuat suatu karya lebih berkarakter.',
+    'Bagiku, web yang baik harus tetap berfungsi dengan jelas sekaligus punya sentuhan yang menyenangkan: kontras cukup, navigasi mudah, tombol mudah ditemukan, dan pengalaman pengguna tetap nyaman.',
   ],
-  timelineTitle: 'Ringkasnya',
+  timelineTitle: 'Ringkas perjalanan saya',
   timeline: [
-    { year: '2012', text: 'Pekerjaan pertama di agensi yang hanya punya warna abu-abu.' },
-    { year: '2016', text: 'Menjadi pekerja lepas. Membeli banyak stabilo.' },
-    { year: '2019', text: 'Barry si harimau muncul di halaman harga.' },
-    { year: '2022', text: 'Angkatan pertama kursus dimulai dengan 40 peserta pemberani.' },
-    { year: '2026', text: 'Lebih dari 4.000 peserta, dan masih alergi pada warna krem.' },
+    { year: 'Awal', text: 'Mulai mempelajari dasar pemrograman dan pengembangan web.' },
+    { year: 'PKL', text: 'Menjalani Praktik Kerja Lapangan di Bandung dan belajar bekerja dalam lingkungan pengembangan.' },
+    { year: 'Inixindo', text: 'Mengembangkan pengalaman melalui kegiatan dan proyek bersama Inixindo.' },
+    { year: 'Sekarang', text: 'Terus mengasah keahlian web development serta membangun portfolio dan proyek baru.' },
   ],
-  factsTitle: 'Fakta yang tak ditanyakan',
+  factsTitle: 'Fakta singkat tentang saya',
   facts: [
-    { title: 'Tanaman di meja', value: '17', note: 'dua di antaranya plastik, jangan bilang-bilang' },
-    { title: 'Stabilo yang dimiliki', value: '212', note: 'kebanyakan merah muda' },
-    { title: 'Gradien abu-abu yang dibuat', value: '0', note: 'sejak 2019' },
+    { title: 'Pengalaman belajar', value: '3+', note: '3 tahun Belajar di SMK Bagimu Negeriku dan mempelajari pengembangan web' },
+    { title: 'Fokus utama', value: 'Web', note: 'pengembangan tampilan dan aplikasi web' },
+    { title: 'Lokasi', value: 'Bandung', note: 'SMK Bagimu Negeriku, Inixindo Bandung' },
   ],
-  cta: 'Sapa saya',
+  cta: 'Siapa saya',
   newsletterCta: 'Atau berlangganan buletin',
-  ctaBody: 'Lokakarya, sesi berbagi, dan sesekali klien pemberani. Pada akhirnya, semua pesan akan kubalas.',
+  ctaBody: 'Aku Yendra senang berbagi pengalaman dan ide melalui portfolio. Aku mengirimkan tips desain, analisis situs, dan cerita menarik tentang dunia web development.',
 }
 
 /* -------------------------------------------------------------- Newsletter */
@@ -367,15 +394,25 @@ export const NEWSLETTER = {
   aside: 'Edisi 89 berisi tutorial menggambar harimau. Sekadar mengingatkan.',
 }
 
+export type SocialPlatform = 'instagram' | 'github' | 'linkedin' | 'youtube' | 'tiktok'
+
+export const SOCIAL_LINKS: { platform: SocialPlatform; name: string; handle: string; url: string }[] = [
+  { platform: 'instagram', name: 'Instagram', handle: '@uyenxzrr', url: 'https://www.instagram.com/uyenxzrr/' },
+  { platform: 'github', name: 'GitHub', handle: 'yendra164portfolio', url: 'https://github.com/yendra164portfolio' },
+  { platform: 'linkedin', name: 'LinkedIn', handle: 'Yendra Kana Kaha', url: 'https://www.linkedin.com/in/yendra-kana-kaha-41a684422/' },
+  { platform: 'youtube', name: 'YouTube', handle: '@Yendra-v5p', url: 'https://www.youtube.com/@Yendra-v5p' },
+  { platform: 'tiktok', name: 'TikTok', handle: '@buzzercuan930', url: 'https://www.tiktok.com/@buzzercuan930?is_from_webapp=1&sender_device=pc' },
+]
+
 /* ------------------------------------------------------------------ Footer */
 
 export const FOOTER = {
-  blurb: 'Pelajaran desain berani, artikel, dan buletin email dari Pip Calloway. Dibuat dengan terlalu banyak stabilo.',
+  blurb: 'Programmer web yang membangun tampilan dan aplikasi web yang rapi, responsif, serta mudah digunakan.',
   groups: [
-    { title: 'Belajar', links: [{ label: 'Kursus', to: '/course' }, { label: 'Pelajaran gratis', to: '/course/lessons/the-beige-trap' }, { label: 'Artikel', to: '/articles' }] },
-    { title: 'Pip', links: [{ label: 'Tentang saya', to: '/about' }, { label: 'Buletin email', to: '/newsletter' }, { label: 'Panduan gaya', to: '/styleguide' }] },
+    { title: 'Portfolio', links: [{ label: 'Keahlian', to: '/course' }, { label: 'Pengalaman', to: '/experience' }, { label: 'Karya', to: '/articles' }] },
+    { title: 'Navigasi', links: [{ label: 'Tentang saya', to: '/about' }, { label: 'Kontak', to: '/newsletter' }, { label: 'Panduan gaya', to: '/styleguide' }] },
   ],
-  legal: `© ${2026} Wild Margins. Barry si harimau anak baik.`,
+  legal: `© ${2026} Yendra Kana. Semua hak dilindungi.`,
   top: 'Kembali ke atas',
 }
 

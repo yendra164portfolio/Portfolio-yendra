@@ -15,6 +15,12 @@ export const IMAGES = {
   coverColour: '/images/cover-colour.webp',
   coverType: '/images/cover-type.webp',
   coverMotion: '/images/cover-motion.webp',
+  karyaDashboardKlien: '/images/karya-dashboard-klien.png',
+  karyaDashboardAdmin: '/images/karya-dashboard-admin.png',
+  karyaElektronik: '/images/karya-elektronik.png',
+  karyaTendraOffice: '/images/karya-tendra-office.png',
+  karyaAplikasiTugas: '/images/karya-aplikasi-tugas.png',
+  karyaTaskyl: '/images/karya-taskyl.png',
 } as const
 
 export type ImageKey = keyof typeof IMAGES

@@ -89,40 +89,39 @@ export function Course() {
             {RATING_PROFILES.map((profile, i) => {
               const rating = ratings[profile.id]
               return (
-              <li key={profile.id}>
-                <Reveal delay={i * 0.08}>
-                  <Card tone={i === 1 ? 'yellow' : 'night'} tilt={i === 1 ? 1.2 : -1}>
-                    <div className="relative overflow-hidden rounded-[14px] border-2 border-night">
-                      <img src={IMAGES[profile.image]} alt={`Potret ${profile.name}`} width={800} height={600} loading="lazy" className="aspect-[4/3] w-full object-cover" />
-                    </div>
-                    <h3 className="mt-5 font-display text-[30px] font-extrabold">{profile.name}</h3>
-                    <div className="mt-4 flex items-center gap-1" role="group" aria-label={`Beri rating untuk ${profile.name}`}>
-                      {[1, 2, 3, 4, 5].map((value) => (
-                        <button
-                          key={value}
-                          type="button"
-                          aria-label={RATING_COPY.ratingLabel(profile.name, value)}
-                          aria-pressed={rating === value}
-                          onClick={() => rateProfile(profile.id, value)}
-                          className={cx(
-                            'rounded-md p-1 transition-colors focus-visible:ring-2 focus-visible:ring-yellow focus-visible:outline-none',
-                            rating !== undefined && value <= rating ? 'text-yellow' : 'text-muted hover:text-yellow',
-                          )}
-                        >
-                          <Star className={cx('size-8', rating !== undefined && value <= rating && 'fill-current')} aria-hidden />
-                        </button>
-                      ))}
-                    </div>
-                    <p className="mt-2 min-h-6 text-[14px] text-muted" role="status">
-                      {rating === undefined ? RATING_COPY.prompt : RATING_COPY.feedback(profile.name, rating)}
-                    </p>
-                  </Card>
-                </Reveal>
-              </li>
+                <li key={profile.id}>
+                  <Reveal delay={i * 0.08}>
+                    <Card tone="night" tilt={i === 1 ? 1.2 : -1}>
+                      <div className="relative overflow-hidden rounded-[14px] border-2 border-night bg-night-deep">
+                        <img src={IMAGES[profile.image]} alt={`Potret ${profile.name}`} loading="lazy" className="aspect-square w-full object-contain" />
+                      </div>
+                      <h3 className="mt-5 font-display text-[30px] font-extrabold">{profile.name}</h3>
+                      <div className="mt-4 flex items-center gap-1" role="group" aria-label={`Beri rating untuk ${profile.name}`}>
+                        {[1, 2, 3, 4, 5].map((value) => (
+                          <button
+                            key={value}
+                            type="button"
+                            aria-label={RATING_COPY.ratingLabel(profile.name, value)}
+                            aria-pressed={rating === value}
+                            onClick={() => rateProfile(profile.id, value)}
+                            className={cx(
+                              'rounded-md p-1 transition-colors focus-visible:ring-2 focus-visible:ring-yellow focus-visible:outline-none',
+                              rating !== undefined && value <= rating ? 'text-yellow' : 'text-muted hover:text-yellow',
+                            )}
+                          >
+                            <Star className={cx('size-8', rating !== undefined && value <= rating && 'fill-current')} aria-hidden />
+                          </button>
+                        ))}
+                      </div>
+                      <p className="mt-2 min-h-6 text-[14px] text-muted" role="status">
+                        {rating === undefined ? RATING_COPY.prompt : RATING_COPY.feedback(profile.name, rating)}
+                      </p>
+                    </Card>
+                  </Reveal>
+                </li>
               )
             })}
           </ul>
-          <p className="mt-5 text-[14px] text-muted">{RATING_COPY.localOnly}</p>
         </Container>
       </section>
 

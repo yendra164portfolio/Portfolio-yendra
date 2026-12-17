@@ -9,11 +9,10 @@ import { Container } from '../components/Container'
 import { Jungle } from '../components/Jungle'
 import { LessonRow } from '../components/LessonRow'
 import { Marquee } from '../components/Marquee'
-import { NewsletterForm } from '../components/NewsletterForm'
 import { Reveal } from '../components/Reveal'
 import { SectionHeading } from '../components/SectionHeading'
 import { TornPortrait } from '../components/TornPortrait'
-import { ALL_LESSONS, ARTICLES, HERO, HOME, SITE, STRIP } from '../content'
+import { ABOUT, ALL_LESSONS, ARTICLES, HERO, HOME, SITE, SOCIAL_LINKS, STRIP } from '../content'
 import { IMAGES } from '../lib/images'
 import { useStore } from '../lib/store'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
@@ -172,14 +171,26 @@ function NewsletterBand() {
   return (
     <section aria-labelledby="nl-band" className="pt-28">
       <Container>
-        <div className="relative grid gap-10 overflow-hidden rounded-[var(--radius-panel)] border-2 border-line-strong bg-night-2 p-7 sm:p-10 lg:grid-cols-[1fr_1fr] lg:p-14">
-          <div>
-            <h2 id="nl-band" className="font-display text-[34px] leading-[1.05] font-extrabold text-yellow sm:text-[44px]">
-              {HOME.newsletterTitle}
-            </h2>
-            <p className="mt-4 max-w-[460px] font-hand text-[23px] leading-snug text-cyan">{HOME.newsletterBody}</p>
+        <div className="relative overflow-hidden rounded-[var(--radius-panel)] border-2 border-yellow bg-night-2 p-8 sm:p-12">
+          <img src={IMAGES.palms} alt="" width={700} height={1300} loading="lazy" className="pointer-events-none absolute -right-10 -bottom-24 hidden h-[420px] w-auto animate-sway md:block" />
+          <h2 id="nl-band" className="font-display text-[40px] font-extrabold text-yellow sm:text-[52px]">
+            {ABOUT.cta}
+          </h2>
+          <p className="mt-3 max-w-[520px] font-hand text-[23px] leading-snug text-cyan">{ABOUT.ctaBody}</p>
+          <div className="mt-8 flex flex-wrap gap-4">
+            <Button
+              href={SOCIAL_LINKS.find((social) => social.platform === 'instagram')?.url ?? 'https://www.instagram.com/'}
+              icon={
+                <svg className="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                </svg>
+              }
+            >
+              Instagram · @uyenxzrr
+            </Button>
           </div>
-          <NewsletterForm className="relative lg:max-w-[440px]" />
         </div>
       </Container>
     </section>

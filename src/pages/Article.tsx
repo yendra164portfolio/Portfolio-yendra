@@ -1,4 +1,4 @@
-import { ArrowLeft, Heart, Link2 } from 'lucide-react'
+import { ArrowLeft, Heart } from 'lucide-react'
 import { motion, useScroll, useSpring } from 'motion/react'
 import { Fragment } from 'react'
 import { Link, useParams } from 'react-router'
@@ -9,10 +9,8 @@ import { Badge } from '../components/Badge'
 import { Button } from '../components/Button'
 import { Container } from '../components/Container'
 import { EmptyState } from '../components/EmptyState'
-import { NewsletterForm } from '../components/NewsletterForm'
-import { useToast } from '../components/Toast'
 import { TornPortrait } from '../components/TornPortrait'
-import { ARTICLE_PAGE, ARTICLES, ARTICLES_PAGE, NEWSLETTER, SITE, type Block } from '../content'
+import { ARTICLE_PAGE, ARTICLES, ARTICLES_PAGE, SITE, type Block } from '../content'
 import { cx } from '../lib/cx'
 import { IMAGES } from '../lib/images'
 import { useStore } from '../lib/store'
@@ -23,7 +21,6 @@ export function ArticlePage() {
   const article = ARTICLES.find((a) => a.slug === slug)
   useDocumentTitle(article ? article.title : ARTICLE_PAGE.notFoundTitle)
   const { liked, toggleLiked } = useStore()
-  const toast = useToast()
   const { scrollYProgress } = useScroll()
   const scaleX = useSpring(scrollYProgress, { stiffness: 140, damping: 26 })
 
@@ -37,15 +34,6 @@ export function ArticlePage() {
 
   const isLiked = liked.includes(article.slug)
   const related = ARTICLES.filter((a) => a.slug !== article.slug && a.tag === article.tag).concat(ARTICLES.filter((a) => a.slug !== article.slug && a.tag !== article.tag)).slice(0, 2)
-
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(window.location.href)
-      toast(ARTICLE_PAGE.copied)
-    } catch {
-      toast(window.location.href)
-    }
-  }
 
   return (
     <>
@@ -88,16 +76,7 @@ export function ArticlePage() {
             <Button variant={isLiked ? 'cyan' : 'outline'} aria-pressed={isLiked} onClick={() => toggleLiked(article.slug)} icon={<Heart className={cx('size-5', isLiked && 'fill-night')} aria-hidden />}>
               {isLiked ? ARTICLE_PAGE.liked : ARTICLE_PAGE.like}
             </Button>
-            <Button variant="ghost" onClick={copy} icon={<Link2 className="size-5" aria-hidden />}>
-              {ARTICLE_PAGE.share}
-            </Button>
           </div>
-          <section aria-labelledby="inline-nl" className="mx-auto mt-14 max-w-[680px] rounded-[var(--radius-card)] border-2 border-cyan bg-night-2 p-6 sm:p-8">
-            <h2 id="inline-nl" className="font-display text-[26px] leading-tight font-extrabold text-yellow">
-              {NEWSLETTER.inlineTitle}
-            </h2>
-            <NewsletterForm className="mt-5" />
-          </section>
         </Container>
       </article>
       <section aria-labelledby="related" className="pt-24">
