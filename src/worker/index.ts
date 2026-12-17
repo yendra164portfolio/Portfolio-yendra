@@ -2,10 +2,7 @@ import { Hono } from 'hono'
 
 import { validateEnrol, validateSubscribe } from '../shared/validation'
 
-// The Worker in front of the static site. Nothing is stored server-side:
-// connect /api/subscribe to your email provider and /api/enrol to your
-// payment provider (or a D1 table). Everything else falls through to the
-// built assets (single-page-application mode).
+// The Worker in front of the static site. Subscription and enrolment are demos.
 type Env = { ASSETS: Fetcher }
 
 const app = new Hono<{ Bindings: Env }>()

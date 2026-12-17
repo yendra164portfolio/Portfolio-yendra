@@ -43,7 +43,7 @@ function Hero() {
           <Annotation className="absolute top-[-8%] left-[-46%] hidden -rotate-6 lg:flex" arrow="after" arrowClass="mt-6 rotate-[14deg]">
             {HERO.notes.me}
           </Annotation>
-          <Annotation className="absolute bottom-[-30%] left-[46%] hidden rotate-[-4deg] text-[16px] lg:flex" arrow="before" arrowClass="-mt-10 rotate-[30deg]">
+          <Annotation className="absolute top-[14%] left-[-46%] hidden rotate-[-4deg] text-[16px] lg:flex" arrow="before" arrowClass="-mt-10 rotate-[30deg]">
             {HERO.notes.shirt}
           </Annotation>
         </div>
@@ -83,14 +83,14 @@ function Hero() {
 }
 
 function CoursePitch() {
-  const { done, enrolment } = useStore()
-  const free = ALL_LESSONS.filter((l) => l.free)
+  const { enrolment } = useStore()
+  const free = ALL_LESSONS.filter((l) => l.free).slice(0, 3)
   return (
     <section aria-labelledby="course-pitch" className="pt-28 pb-10">
       <Container className="grid items-center gap-14 lg:grid-cols-[1fr_1.05fr]">
         <Reveal className="relative">
           <div className="-rotate-2 overflow-hidden rounded-[var(--radius-panel)] border-2 border-yellow shadow-[10px_10px_0_var(--color-pink)]">
-            <img src={IMAGES.coverCourse} alt="" width={1280} height={853} loading="lazy" className="aspect-[4/3] w-full object-cover" />
+            <img src={IMAGES.coverCourse} alt="" width={1672} height={941} loading="lazy" className="aspect-[1672/941] w-full object-contain" />
           </div>
           <ul className="relative mt-5 flex flex-wrap gap-3 sm:absolute sm:-bottom-10 sm:left-8 sm:mt-0">
             {HOME.stats.map((s, i) => (
@@ -106,7 +106,7 @@ function CoursePitch() {
           <ul className="mt-7 flex flex-col gap-1 rounded-[var(--radius-card)] border-2 border-line bg-night-2/70 p-2">
             {free.map((l) => (
               <li key={l.slug}>
-                <LessonRow lesson={l} index={ALL_LESSONS.indexOf(l) + 1} locked={false} done={done.includes(l.slug)} />
+                <LessonRow lesson={l} index={ALL_LESSONS.indexOf(l) + 1} locked={false} done={false} skillMode />
               </li>
             ))}
           </ul>

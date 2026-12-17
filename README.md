@@ -55,6 +55,17 @@ server-side: connect `/api/subscribe` to your email provider and `/api/enrol`
 to your payment provider or a D1 table. The video player is a demo; swap in
 your video host's embed.
 
+## Profile rating database
+
+The profile rating endpoints require a Cloudflare D1 database bound as `DB`.
+The schema is in `migrations/0001_profile_ratings.sql`. Create a database with
+`npx wrangler d1 create portfolio-ratings`, add the returned ID under
+`d1_databases` in `wrangler.jsonc`, then apply the migration with
+`npx wrangler d1 migrations apply portfolio-ratings --remote`.
+
+The anonymous voter ID is stored in the browser, so clearing browser data or
+switching devices allows another vote.
+
 ## Develop
 
 ```sh

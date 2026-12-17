@@ -36,7 +36,7 @@ export function Nav() {
                     className="group relative flex flex-col items-center gap-2 rounded-[12px] px-1.5 pt-1 pb-2 text-yellow"
                   >
                     <span className="flex h-[38px] items-end transition-transform duration-200 ease-[var(--ease-spring)] group-hover:-translate-y-1 group-hover:-rotate-3">
-                      <NavIcon name={item.key} className={item.key === 'course' ? 'w-[130px] xl:w-[180px]' : undefined} />
+                      <NavIcon name={item.key} />
                     </span>
                     <span className="font-mono text-[13px] font-bold whitespace-nowrap italic xl:text-[15px]">{item.label}</span>
                     <Squiggle className={cx('absolute inset-x-1 -bottom-1 h-2 text-paper transition-opacity', active ? 'opacity-100' : 'opacity-0 group-hover:opacity-60')} />
@@ -98,7 +98,7 @@ function Drawer({ onClose, pathname }: { onClose: () => void; pathname: string }
                   className={cx('flex min-h-16 items-center gap-4 rounded-[18px] px-4 py-3 text-yellow', active ? 'bg-night-2' : 'hover:bg-night-2')}
                 >
                   <span className="flex w-14 justify-center">
-                    <NavIcon name={item.key} className={item.key === 'course' ? 'w-[56px]' : undefined} />
+                    <NavIcon name={item.key} />
                   </span>
                   <span className="font-mono text-[18px] font-bold italic">{item.label}</span>
                 </NavLink>

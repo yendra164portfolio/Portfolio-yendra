@@ -16,36 +16,35 @@ export const SITE = {
 
 export type NavKey = 'course' | 'lessons' | 'articles' | 'about' | 'newsletter'
 export const NAV: { key: NavKey; label: string; to: string }[] = [
-  { key: 'course', label: 'Kursus Desain Anti-Membosankan', to: '/course' },
-  { key: 'lessons', label: 'Pelajaran gratis', to: '/course/lessons/the-beige-trap' },
-  { key: 'articles', label: 'Artikel', to: '/articles' },
+  { key: 'course', label: 'Keahlian', to: '/course' },
+  { key: 'lessons', label: 'Pengalaman', to: '/course/lessons/html' },
+  { key: 'articles', label: 'Karya', to: '/articles' },
   { key: 'about', label: 'Tentang saya', to: '/about' },
-  { key: 'newsletter', label: 'Buletin email', to: '/newsletter' },
+  { key: 'newsletter', label: 'Kontak', to: '/newsletter' },
 ]
 
 export const HERO = {
-  title: ['Saya alergi pada', 'situs membosankan.'],
-  body: 'Saya mengajari orang membuat situs yang berani. Situs ini adalah rencana belajar dengan volume yang dinaikkan.',
-  ctaPrimary: 'Lihat kursus',
-  ctaSecondary: 'Tonton pelajaran gratis',
+  title: ['Ini Yendra', 'Aku suka Perbaiki masalah.'],
+  body: 'Saya sebagai seorang Web Developer yang berani. Saya suka membuat solusi yang inovatif dan memecahkan masalah.',
+  ctaPrimary: 'Lihat keahlian',
+  ctaSecondary: 'Lihat detail teknologi',
   notes: {
     me: 'Nah, itu aku!',
-    shirt: 'Aku ganteng, nggak?',
+    shirt: 'Aku ganteng kan?',
   },
 }
 
-export const STRIP = ['Warna yang berani', 'Tipografi berkarakter', 'Tata letak yang melawan kisi', 'Animasi yang tahu batas', 'Ilustrasi untuk semua', 'Luncurkan saja']
+export const STRIP = ['Laravel', 'Mysql', 'php', 'JavaScript','React', 'Tailwind', 'Bootstrap', 'CSS', 'HTML', 'Github', 'Figma',]
 
 export const HOME = {
-  courseKicker: 'Kursus unggulan',
-  courseTitle: 'Kursus Desain Anti-Membosankan',
-  courseBody: 'Dua puluh pelajaran untuk membuat web kembali unik tanpa mengorbankan kenyamanan. Proyek nyata, kritik jujur, dan banyak warna.',
-  courseCta: 'Lihat kurikulum',
-  freeNote: 'Tiga pelajaran gratis. Tanpa kartu dan tanpa jebakan.',
+  courseKicker: 'Keahlian teknis',
+  courseTitle: 'Teknologi yang saya kuasai',
+  courseBody: 'Berikut beberapa teknologi yang saya gunakan untuk membangun antarmuka, aplikasi web, dan layanan backend.',
+  courseCta: 'Lihat semua keahlian',
+  freeNote: 'Pilih teknologi untuk melihat penjelasannya.',
   stats: [
-    { value: '20', label: 'pelajaran video' },
-    { value: '6 jam', label: 'video, tanpa basa-basi' },
-    { value: '4.180', label: 'peserta dan terus bertambah' },
+    { value: '17', label: 'teknologi' },
+    { value: '5', label: 'kelompok keahlian' },
   ],
   articlesKicker: 'Catatan terbaru',
   articlesTitle: 'Artikel terbaru',
@@ -73,66 +72,67 @@ export type Lesson = {
 }
 export type Module = { id: string; title: string; blurb: string; lessons: Lesson[] }
 
-const notes = (topic: string) => [
-  `Di pelajaran ini kita akan melihat ${topic} dengan sudut pandang baru. Aku akan menunjukkan tiga situs nyata, membedah masing-masing, lalu membangun ulang salah satunya secara langsung agar kamu bisa melihat proses pengambilan keputusannya.`,
-  'Jeda video setiap kali aku mengajukan pertanyaan. Tulis jawabanmu di pinggir catatan sebelum aku memberi jawabanku: tujuannya melatih seleramu sendiri, bukan meniruku.',
-  'Latihan di akhir memakan waktu sekitar dua puluh menit. Unggah ke galeri peserta jika ingin mendapat masukan; setiap Jumat aku membaca semuanya.',
-]
+const skill = (slug: string, title: string, summary: string, notes: string[], takeaways: string[], free = false): Lesson => ({
+  slug,
+  title,
+  minutes: 3,
+  free: free || undefined,
+  summary,
+  notes,
+  takeaways,
+})
 
 export const MODULES: Module[] = [
   {
     id: 'm1',
-    title: 'Melepas kebiasaan membosankan',
-    blurb: 'Mengapa begitu banyak situs web terlihat sama, dan cara menyadarinya.',
+    title: 'Frontend dan antarmuka web',
+    blurb: 'Teknologi untuk membangun struktur, tampilan, dan interaksi pada halaman web.',
     lessons: [
-      { slug: 'the-beige-trap', title: 'Jebakan warna krem', minutes: 14, free: true, summary: 'Bagaimana pilihan desain yang “aman” menumpuk hingga menghasilkan situs yang tak diingat siapa pun.', notes: notes('pilihan bawaan yang aman dan membuat situs mudah dilupakan'), takeaways: ['Kenali lima pilihan bawaan di setiap templat', 'Ganti satu pilihan bawaan dengan keputusan yang disengaja', 'Catat hal membosankan selama seminggu'] },
-      { slug: 'taste-is-a-muscle', title: 'Selera bisa dilatih', minutes: 18, free: true, summary: 'Kebiasaan sepuluh menit sehari untuk membangun referensi visual.', notes: notes('cara melatih selera, bukan sekadar memilikinya sejak lahir'), takeaways: ['Buat kumpulan referensi selain dari Dribbble', 'Jelaskan sebuah desain dalam tiga kata', 'Tiru strukturnya, bukan tampilannya'] },
-      { slug: 'permission-slip', title: 'Izin untuk berani', minutes: 11, summary: 'Menawarkan ide berani kepada klien atau atasan yang ragu-ragu.', notes: notes('menawarkan ide unik kepada orang yang berhati-hati'), takeaways: ['Mulai dari tujuan, bukan flamingo', 'Tunjukkan dua opsi, satu yang aman', 'Sebutkan risikonya sebelum mereka bertanya'] },
-      { slug: 'reference-hunting', title: 'Berburu referensi', minutes: 16, summary: 'Mencari ide di luar situs web desain.', notes: notes('mencari referensi dari kemasan, poster, dan mainan'), takeaways: ['Kunjungi satu sumber non-desain setiap hari', 'Foto papan petunjuk', 'Kelompokkan referensi berdasarkan suasana'] },
+      skill('html', 'HTML', 'HTML menyusun struktur halaman seperti judul, paragraf, gambar, tautan, dan formulir. Elemen semantik membantu browser dan pembaca layar memahami fungsi setiap bagian.', ['HTML adalah bahasa markup yang menjadi kerangka halaman web. Elemen seperti header, nav, main, section, dan footer membuat struktur konten lebih jelas.', 'Dalam pembuatan situs, struktur HTML yang baik menjadi dasar untuk styling dengan CSS dan interaksi dengan JavaScript.'], ['Menyusun halaman dengan elemen semantik', 'Membuat tautan, gambar, dan formulir', 'Menambahkan teks alternatif yang bermakna'], true),
+      skill('css', 'CSS', 'CSS mengatur tampilan halaman, termasuk warna, tipografi, jarak, dan tata letak. CSS juga digunakan untuk membuat tampilan responsif di berbagai ukuran layar.', ['CSS memisahkan presentasi visual dari struktur HTML. Flexbox dan Grid membantu menyusun elemen, sementara media query dan unit relatif membantu menyesuaikan layout.', 'Variabel CSS dapat menyimpan nilai warna, ukuran, dan jarak agar gaya antarkomponen konsisten.'], ['Mengatur warna dan tipografi', 'Membuat layout dengan Flexbox dan Grid', 'Menyesuaikan tampilan untuk ponsel dan desktop'], true),
+      skill('tailwind-css', 'Tailwind CSS', 'Tailwind CSS menyediakan kelas utilitas untuk menyusun tampilan langsung di markup. Pendekatan ini membantu membangun komponen dengan gaya yang konsisten dan responsif.', ['Kelas seperti flex, rounded, dan text-center mewakili aturan CSS yang spesifik. Varian breakpoint memungkinkan gaya berubah sesuai lebar layar.', 'Konfigurasi tema dapat digunakan untuk menyatukan warna, tipografi, dan jarak yang dipakai di seluruh situs.'], ['Menyusun UI dengan kelas utilitas', 'Mengatur gaya responsif berdasarkan breakpoint', 'Menjaga konsistensi melalui token tema'], true),
+      skill('javascript', 'JavaScript', 'JavaScript menambahkan logika dan interaksi pada situs, seperti menu, validasi formulir, perubahan konten, dan komunikasi dengan API.', ['JavaScript dapat merespons aksi pengguna melalui event, mengelola data, dan memperbarui tampilan halaman. Sintaks async/await membantu menangani proses asinkron seperti permintaan API.', 'Kode yang dibagi menjadi fungsi dan modul lebih mudah diuji, dibaca, dan dikembangkan.'], ['Menangani event dan interaksi pengguna', 'Mengolah data formulir', 'Mengambil data dari API secara asinkron'] ,true),
+      skill('react', 'React', 'React membantu membangun antarmuka dari komponen yang dapat digunakan kembali. Props dan state digunakan untuk mengatur data serta perubahan tampilan.', ['Komponen React membagi antarmuka menjadi bagian-bagian kecil yang memiliki tanggung jawab jelas. Props mengirim data ke komponen, sedangkan state menyimpan data yang dapat berubah.', 'Hooks seperti useState dan useEffect membantu mengelola state serta efek samping dalam komponen fungsional.'], ['Membuat komponen yang dapat digunakan ulang', 'Mengirim data dengan props', 'Mengelola state dan efek dengan hooks']),
     ],
   },
   {
     id: 'm2',
-    title: 'Warna yang berani',
-    blurb: 'Palet warna ekspresif yang tetap lolos pemeriksaan kontras.',
+    title: 'Backend dan framework PHP',
+    blurb: 'Teknologi untuk memproses data, aturan aplikasi, dan permintaan dari pengguna.',
     lessons: [
-      { slug: 'one-colour-too-many', title: 'Kelebihan satu warna', minutes: 19, free: true, summary: 'Membangun palet lima warna dengan latar gelap.', notes: notes('palet dengan satu warna lebih banyak dari biasanya'), takeaways: ['Pilih warna dasar lebih dulu', 'Beri setiap warna satu fungsi', 'Uji di ponsel saat terkena matahari'] },
-      { slug: 'contrast-without-crying', title: 'Kontras tanpa pusing', minutes: 15, summary: 'Memenuhi standar AA tanpa menghilangkan warna neon.', notes: notes('kontras yang mudah diakses dengan warna cerah'), takeaways: ['Gunakan warna cerah untuk bidang, warna lebih gelap untuk teks', 'Periksa setiap pasangan warna teks', 'Ukuran huruf besar memberi lebih banyak keleluasaan'] },
-      { slug: 'gradients-done-right', title: 'Gradien yang tepat', minutes: 13, summary: 'Kapan gradien memberi kedalaman dan kapan justru terlihat keruh.', notes: notes('gradien yang tidak berubah menjadi abu-abu di tengah'), takeaways: ['Lakukan interpolasi di OKLCH', 'Jaga jarak rona antar titik warna', 'Tambahkan tekstur, bukan blur'] },
-      { slug: 'colour-in-code', title: 'Warna dalam kode', minutes: 17, summary: 'Mengubah palet menjadi token desain yang tetap berguna setelah desain ulang.', notes: notes('menamai token warna berdasarkan fungsinya'), takeaways: ['Beri nama berdasarkan fungsi, bukan rona', 'Simpan token dalam satu berkas', 'Catat warna yang aman untuk teks'] },
+      skill('php', 'PHP', 'PHP adalah bahasa pemrograman sisi server untuk memproses permintaan, menjalankan logika aplikasi, dan menghasilkan data atau halaman web.', ['Kode PHP berjalan di server, sehingga cocok untuk menangani formulir, sesi pengguna, autentikasi, dan komunikasi dengan database.', 'PHP juga menjadi fondasi framework seperti Laravel dan ekosistem paket yang dikelola melalui Composer.'], ['Memproses data dari formulir', 'Membuat logika aplikasi di sisi server', 'Menghubungkan aplikasi ke database']),
+      skill('laravel', 'Laravel', 'Laravel adalah framework PHP untuk membangun aplikasi web dengan struktur yang teratur. Fitur seperti routing, controller, middleware, validasi, dan autentikasi membantu pengembangan aplikasi.', ['Laravel menggunakan pola MVC untuk memisahkan data, tampilan, dan alur aplikasi. Route menerima permintaan, controller mengatur proses, lalu model berinteraksi dengan data.', 'Laravel menyediakan banyak fitur siap pakai, termasuk validasi formulir, middleware, pengelolaan sesi, dan pembuatan API.'], ['Mengatur route dan controller', 'Memvalidasi input pengguna', 'Membuat fitur aplikasi dan endpoint API']),
+      skill('eloquent-orm', 'Laravel Eloquent', 'Eloquent adalah ORM bawaan Laravel untuk membaca dan mengubah data database melalui model PHP, tanpa harus menulis SQL untuk setiap operasi.', ['Setiap model Eloquent biasanya mewakili tabel database. Query builder membantu mencari dan memperbarui data, sedangkan relasi menghubungkan model seperti pengguna dan artikel.', 'Eloquent dapat digunakan untuk operasi CRUD, relasi antar tabel, dan penyaringan data dengan sintaks yang mudah dibaca.'], ['Membuat model untuk tabel', 'Menjalankan operasi CRUD', 'Mengatur relasi antar model']),
     ],
   },
   {
     id: 'm3',
-    title: 'Tipografi berkarakter',
-    blurb: 'Huruf judul yang ekspresif, huruf isi yang tetap nyaman dibaca.',
+    title: 'Database',
+    blurb: 'Penyimpanan, pengelolaan, dan pencarian data aplikasi.',
     lessons: [
-      { slug: 'pairing-a-loudmouth', title: 'Memadukan huruf berani', minutes: 16, summary: 'Memadukan huruf judul yang liar dengan huruf isi yang tenang.', notes: notes('memadukan jenis huruf dengan satu pilihan yang ekspresif'), takeaways: ['Satu jenis huruf berseru, satu lagi berbicara', 'Cocokkan tinggi huruf, bukan suasananya', 'Batasi hingga tiga gaya'] },
-      { slug: 'handwriting-on-the-web', title: 'Tulisan tangan di web', minutes: 12, summary: 'Menggunakan huruf sambung dan tulisan tangan untuk catatan tanpa mengorbankan keterbacaan.', notes: notes('huruf tulisan tangan untuk anotasi'), takeaways: ['Gunakan huruf tulisan tangan untuk catatan singkat', 'Jangan gunakan untuk paragraf', 'Gambar panahnya sendiri'] },
-      { slug: 'big-type-small-screens', title: 'Huruf besar, layar kecil', minutes: 14, summary: 'Judul besar yang tetap nyaman dibaca di ponsel.', notes: notes('huruf judul yang ukurannya menyesuaikan layar'), takeaways: ['Gunakan clamp, bukan breakpoint', 'Bagi baris berdasarkan makna', 'Uji pada lebar 320 px'] },
-      { slug: 'type-as-image', title: 'Huruf sebagai gambar', minutes: 18, summary: 'Membuat huruf dekoratif, garis tepi, dan stiker dengan CSS.', notes: notes('memperlakukan kata sebagai ilustrasi'), takeaways: ['Gunakan text stroke dengan paint order', 'Bayangan tegas lebih baik daripada blur', 'Pertahankan teks asli agar terbaca pembaca layar'] },
+      skill('mysql', 'MySQL', 'MySQL adalah sistem database relasional untuk menyimpan data dalam tabel yang saling terhubung dan mengambilnya menggunakan SQL.', ['Struktur tabel, primary key, dan foreign key membantu menjaga hubungan serta konsistensi data. Query SQL digunakan untuk menambah, membaca, memperbarui, dan menghapus data.', 'MySQL sering digunakan bersama aplikasi PHP untuk menyimpan akun, konten, transaksi, dan data lainnya.'], ['Menyusun tabel dan relasi', 'Menulis query untuk mengelola data', 'Menggunakan indeks untuk membantu pencarian']),
+      skill('phpmyadmin', 'phpMyAdmin', 'phpMyAdmin adalah antarmuka berbasis web untuk mengelola database MySQL, menjalankan query, serta melihat struktur dan isi tabel.', ['Melalui phpMyAdmin, pengembang dapat membuat database, mengatur tabel, mengimpor atau mengekspor data, dan menjalankan SQL tanpa harus selalu memakai terminal.', 'Alat ini membantu pemeriksaan data saat pengembangan lokal, tetapi akses produksi tetap perlu diamankan dengan baik.'], ['Membuat dan mengatur database', 'Menjalankan query SQL', 'Mengimpor, mengekspor, dan memeriksa data']),
     ],
   },
   {
     id: 'm4',
-    title: 'Tata letak yang melawan kisi',
-    blurb: 'Kolase, tumpang tindih, dan seni membuat kekacauan yang disengaja.',
+    title: 'Alat pengembangan',
+    blurb: 'Aplikasi dan layanan yang membantu proses menulis, menjalankan, dan mengelola kode.',
     lessons: [
-      { slug: 'grid-then-break-it', title: 'Bangun kisi, lalu langgar', minutes: 21, summary: 'Menggunakan kisi dua belas kolom sebagai pola yang bisa kamu dobrak.', notes: notes('sengaja melanggar kisi'), takeaways: ['Langgar satu aturan di setiap bagian', 'Tumpang tindihkan elemen dengan tujuan', 'Pastikan urutan baca tetap masuk akal'] },
-      { slug: 'collage-hero', title: 'Hero bergaya kolase', minutes: 24, summary: 'Membangun ulang halaman utama ini, lapis demi lapis.', notes: notes('membuat hero kolase dengan potongan gambar dan coretan'), takeaways: ['Susun lapisan dari belakang ke depan', 'Buat tepi sobekan dengan clip-path', 'Anotasi membuat desain terasa hidup'] },
-      { slug: 'scrolling-surprises', title: 'Kejutan saat menggulir', minutes: 15, summary: 'Hadiah kecil bagi orang yang terus menggulir halaman.', notes: notes('memberi kejutan di bagian bawah halaman'), takeaways: ['Beri apresiasi pada orang yang menggulir', 'Jangan paksa mereka', 'Cukup satu kejutan per layar'] },
-      { slug: 'mobile-mess', title: 'Kekacauan di ponsel', minutes: 17, summary: 'Menjaga tata letak tetap seru di layar selebar 390 px.', notes: notes('tata letak kolase di ponsel'), takeaways: ['Susun kolase secara vertikal', 'Hilangkan elemen tambahan', 'Utamakan area yang mudah diketuk'] },
+      skill('vscode', 'Visual Studio Code', 'Visual Studio Code adalah editor kode untuk menulis dan meninjau proyek. Ekstensi, terminal terintegrasi, dan fitur pencarian membantu pekerjaan pengembangan sehari-hari.', ['VS Code mendukung banyak bahasa pemrograman dan dapat diperluas dengan ekstensi. Fitur seperti IntelliSense, pencarian lintas berkas, dan debugging membantu memahami proyek.', 'Terminal terintegrasi memungkinkan perintah pengembangan dijalankan tanpa berpindah aplikasi.'], ['Mengedit dan menavigasi kode', 'Memakai ekstensi sesuai teknologi proyek', 'Menjalankan perintah melalui terminal terintegrasi']),
+      skill('laragon', 'Laragon', 'Laragon menyediakan lingkungan pengembangan lokal untuk menjalankan aplikasi web PHP dan database di komputer sendiri.', ['Lingkungan lokal memudahkan pengembangan dan pengujian tanpa langsung menerbitkan aplikasi ke internet. Laragon dapat mengelola layanan seperti PHP dan MySQL.', 'Konfigurasi lokal perlu disesuaikan dengan kebutuhan proyek dan versi layanan yang digunakan.'], ['Menjalankan aplikasi PHP secara lokal', 'Mengelola layanan pengembangan lokal', 'Menguji perubahan sebelum deployment']),
+      skill('composer', 'Composer', 'Composer adalah pengelola dependensi PHP. Composer memasang paket yang dibutuhkan proyek dan membantu memuat kelas secara otomatis.', ['Daftar dependensi proyek disimpan dalam composer.json, sedangkan composer.lock mencatat versi paket yang dipasang agar lingkungan pengembangan lebih konsisten.', 'Laravel dan banyak pustaka PHP menggunakan Composer untuk memasang komponen serta mengelola pembaruan.'], ['Memasang paket PHP', 'Mengelola versi dependensi', 'Memakai autoload untuk kelas proyek']),
+      skill('docker', 'Docker', 'Docker menjalankan aplikasi dan layanan pendukung di dalam container, sehingga konfigurasi lingkungan pengembangan dapat dibagikan dan digunakan kembali.', ['Container mengemas aplikasi bersama dependensi dan konfigurasi yang diperlukan. Docker Compose dapat menjalankan beberapa layanan, misalnya aplikasi, database, dan cache.', 'Konfigurasi container yang jelas membantu mengurangi perbedaan lingkungan antar komputer.'], ['Menjalankan aplikasi dalam container', 'Mengatur beberapa layanan dengan Docker Compose', 'Menjaga lingkungan pengembangan tetap konsisten']),
     ],
   },
   {
     id: 'm5',
-    title: 'Animasi dan peluncuran',
-    blurb: 'Animasi yang tahu batas, lalu cara menerbitkannya.',
+    title: 'Desain, kolaborasi, dan pengujian API',
+    blurb: 'Alat untuk merancang antarmuka, mengelola perubahan kode, dan menguji layanan.',
     lessons: [
-      { slug: 'motion-with-manners', title: 'Animasi yang tahu batas', minutes: 16, summary: 'Gerakan, ayunan, dan coretan yang menghormati preferensi minim gerakan.', notes: notes('animasi yang tidak mengganggu'), takeaways: ['Animasikan satu hal dalam satu waktu', 'Hormati preferensi minim gerakan', 'Selalu gunakan gerakan yang melambat di akhir'] },
-      { slug: 'illustration-for-everyone', title: 'Ilustrasi untuk semua', minutes: 22, summary: 'Membuat hewan low-poly, potongan gambar, dan coretan tanpa harus pandai menggambar.', notes: notes('membuat ilustrasi tanpa menjadi ilustrator'), takeaways: ['Pesan satu ilustrasi utama', 'Gambar sendiri sisanya', 'Jaga ketebalan garis tetap konsisten'] },
-      { slug: 'performance-of-loud', title: 'Performa desain berani', minutes: 13, summary: 'Gambar besar, ukuran berkas kecil.', notes: notes('menjaga situs ekspresif tetap cepat'), takeaways: ['Gunakan WebP untuk semua gambar', 'Muat gambar bawah halaman secara bertahap', 'Maksimal tiga jenis huruf'] },
-      { slug: 'ship-it-anyway', title: 'Luncurkan saja', minutes: 10, summary: 'Proyek akhir dan cara meluncurkannya dengan percaya diri.', notes: notes('meluncurkan proyek akhirmu'), takeaways: ['Selesai lebih baik daripada sempurna', 'Tulis pengumuman peluncuran lebih dulu', 'Minta satu masukan'] },
+      skill('figma', 'Figma', 'Figma digunakan untuk merancang antarmuka, menyusun wireframe, dan membuat prototipe yang dapat ditinjau sebelum pengembangan dimulai.', ['Komponen dan styles membantu menjaga elemen desain tetap konsisten. Prototipe dapat menunjukkan alur antarhalaman dan perilaku dasar antarmuka.', 'File desain juga dapat dipakai untuk mengomunikasikan ukuran, warna, tipografi, dan aset kepada pengembang.'], ['Membuat wireframe dan rancangan UI', 'Membangun prototipe alur pengguna', 'Menyiapkan komponen dan styles desain']),
+      skill('github', 'GitHub', 'GitHub menyediakan tempat untuk menyimpan repositori Git secara daring dan mendukung kolaborasi melalui branch, pull request, dan issue.', ['Git mencatat perubahan kode dari waktu ke waktu. GitHub menambahkan sarana untuk membagikan repositori, meninjau perubahan, serta mendiskusikan pekerjaan.', 'Riwayat commit yang teratur membantu melacak alasan dan dampak perubahan pada proyek.'], ['Menyimpan dan membagikan repositori', 'Mengelola branch dan riwayat commit', 'Meninjau perubahan melalui pull request']),
+      skill('postman', 'Postman', 'Postman membantu mengirim permintaan ke API dan memeriksa responsnya tanpa harus membuat antarmuka terlebih dahulu.', ['Permintaan API dapat disusun dengan metode seperti GET, POST, PUT, dan DELETE, beserta header, parameter, dan body.', 'Environment Postman membantu menyimpan variabel seperti alamat server dan token uji sehingga permintaan lebih mudah digunakan kembali.'], ['Menguji endpoint API dan metode HTTP', 'Mengirim header, parameter, dan body', 'Memeriksa status serta isi respons']),
     ],
   },
 ]
@@ -141,35 +141,55 @@ export const ALL_LESSONS = MODULES.flatMap((m) => m.lessons.map((l) => ({ ...l, 
 export const COURSE_MINUTES = ALL_LESSONS.reduce((s, l) => s + l.minutes, 0)
 
 export const COURSE = {
-  kicker: 'Dua puluh pelajaran, tanpa warna krem',
-  title: 'Kursus Desain Anti-Membosankan',
-  body: 'Kursus video untuk desainer dan pengembang yang bosan membuat tiga tata letak yang itu-itu saja. Lima modul, satu proyek akhir, dan banyak warna.',
+  kicker: 'Teknologi yang saya gunakan',
+  title: 'Keahlian saya',
+  body: 'Saya adalah seorang Web Developer yang memiliki ketertarikan dalam membangun aplikasi web modern, inovatif, dan responsif. Saya senang mengeksplorasi teknologi, mengembangkan solusi digital, serta memecahkan berbagai permasalahan melalui pemrograman.',
   ctaPrimary: 'Daftar sekarang',
   ctaSecondary: 'Coba pelajaran gratis',
-  curriculumTitle: 'Kurikulum',
-  curriculumBody: 'Pelajaran gratis terbuka untuk semua. Pelajaran lainnya akan terbuka setelah kamu mendaftar. Tandai pelajaran yang sudah selesai; progresmu tersimpan di perangkat ini.',
+  curriculumTitle: 'Keahlian teknis',
+  curriculumBody: 'Pilih kategori untuk melihat teknologi yang saya gunakan dan penjelasan singkat tentang fungsi serta penerapannya.',
   progressLabel: 'Progresmu',
   expandAll: 'Buka semua',
   collapseAll: 'Tutup semua',
   freeBadge: 'Gratis',
   lockedLabel: 'Terkunci',
   doneLabel: 'Selesai',
-  pricingTitle: 'Pilih paketmu',
+  pricingTitle: 'Pilih gantengan mana',
   faqTitle: 'Pertanyaan yang sering diajukan',
   enrolledNote: 'Kamu sudah terdaftar. Semua pelajaran terbuka.',
   enrolledButton: 'Sudah terdaftar',
   startCta: 'Mulai pelajaran pertama',
   featuredBadge: 'Paling disukai',
   facts: (lessons: number, modules: number, minutes: number) => [`${lessons} pelajaran`, `${modules} modul`, `${Math.floor(minutes / 60)} jam ${minutes % 60} menit video`, '4.180 peserta'],
-  moduleMeta: (blurb: string, lessons: number, minutes: number, done: number) => `${blurb} ${lessons} pelajaran, ${minutes} menit${done ? `, ${done} selesai` : ''}.`,
+  moduleMeta: (blurb: string) => blurb,
   enrolPlan: (plan: string) => `Daftar sekarang: ${plan}`,
 }
 
 export type Plan = { id: 'solo' | 'studio'; name: string; price: number; note: string; features: string[]; featured?: boolean }
 export const PLANS: Plan[] = [
-  { id: 'solo', name: 'Mandiri', price: 149, note: 'Bayar sekali, akses selamanya', features: ['Semua 20 pelajaran video', 'Berkas proyek yang bisa diunduh', 'Akses ke galeri peserta', 'Pembaruan selamanya'] },
-  { id: 'studio', name: 'Studio', price: 349, note: 'Bayar sekali, termasuk sesi ulasan', featured: true, features: ['Semua yang ada di paket Mandiri', 'Dua sesi ulasan langsung bersama Pip', 'Ulasan proyek akhir dalam bentuk video', 'Lisensi tim hingga 5 orang'] },
+  { id: 'solo', name: 'Yendra', price: 149, note: 'Bayar sekali, akses selamanya', features: ['Semua 20 pelajaran video', 'Berkas proyek yang bisa diunduh', 'Akses ke galeri peserta', 'Pembaruan selamanya'] },
+  { id: 'studio', name: 'Jefri Nichol', price: 349, note: 'Bayar sekali, termasuk sesi ulasan', featured: true, features: ['Semua yang ada di paket Mandiri', 'Dua sesi ulasan langsung bersama Pip', 'Ulasan proyek akhir dalam bentuk video', 'Lisensi tim hingga 5 orang'] },
 ]
+
+export type RatingProfileId = 'yendra' | 'jefri'
+export const RATING_PROFILES: { id: RatingProfileId; name: string; image: ImageKey }[] = [
+  { id: 'yendra', name: 'Yendra', image: 'portrait' },
+  { id: 'jefri', name: 'Jefri Nichol', image: 'jefri' },
+]
+
+export const RATING_COPY = {
+  title: 'Pilih profil favoritmu',
+  ratingLabel: (name: string, value: number) => `Beri ${value} dari 5 bintang untuk ${name}`,
+  prompt: 'Klik bintang yang sesuai dengan pendapatmu.',
+  feedback: (name: string, value: number) => {
+    if (value === 5) return `Wah, terima kasih banyak sudah memberi ${value} bintang untuk ${name}. Senang sekali kamu suka!`
+    if (value === 4) return `Terima kasih banyak, ${name}! Senang kamu memberi 4 bintang.`
+    if (value === 3) return `Terima kasih sudah memberi 3 bintang untuk ${name}. Masukanmu berarti!`
+    if (value === 2) return `Terima kasih atas 2 bintangnya. ${name} akan terus belajar dan berkembang.`
+    return `Terima kasih sudah jujur memberi 1 bintang. ${name} akan menjadikannya semangat untuk terus memperbaiki diri!`
+  },
+  localOnly: 'Rating hanya tampil di halaman ini dan tidak disimpan atau dihitung secara global.',
+}
 
 export const FAQ = [
   { q: 'Apakah saya harus bisa membuat kode?', a: 'Tidak. Semua pelajaran bisa diikuti dengan alat desain apa pun. Potongan kode tersedia jika kamu membutuhkannya, dan semuanya singkat.' },
@@ -194,26 +214,15 @@ export const ENROL = {
 }
 
 export const LESSON = {
-  back: 'Kurikulum',
-  play: 'Putar pelajaran',
-  pause: 'Jeda pelajaran',
-  loading: 'Memuat video',
-  notesTitle: 'Catatan pelajaran',
-  takeawaysTitle: 'Hal penting',
-  markDone: 'Tandai selesai',
-  markUndone: 'Batalkan tanda selesai',
-  prev: 'Sebelumnya',
-  next: 'Berikutnya',
-  lockedTitle: 'Pelajaran ini terkunci',
-  lockedBody: 'Daftar untuk membuka semua dua puluh pelajaran, berkas proyek, dan galeri peserta.',
-  lockedCta: 'Daftar untuk membuka',
-  sidebarTitle: 'Dalam kursus ini',
-  notFoundTitle: 'Pelajaran tidak ditemukan',
-  notFoundBody: 'Mungkin namanya sudah diubah. Semua pelajaran ada di kurikulum.',
-  videoNote: 'Pemutar demo: ganti dengan layanan video pilihanmu di data pelajaran.',
-  seek: 'Atur posisi',
-  time: (t: string, total: string) => `${t} dari ${total}`,
-  navLabel: 'Navigasi pelajaran',
+  back: 'Kembali ke daftar keahlian',
+  notesTitle: 'Penjelasan',
+  takeawaysTitle: 'Penerapan',
+  prev: 'Keahlian sebelumnya',
+  next: 'Keahlian berikutnya',
+  sidebarTitle: 'Daftar keahlian',
+  notFoundTitle: 'Keahlian tidak ditemukan',
+  notFoundBody: 'Pilih teknologi dari daftar keahlian untuk membaca penjelasannya.',
+  navLabel: 'Navigasi keahlian',
 }
 
 /* ---------------------------------------------------------------- Articles */
@@ -262,8 +271,8 @@ export const ARTICLES: Article[] = [
 ]
 
 export const ARTICLES_PAGE = {
-  kicker: 'Catatan dari pinggir halaman',
-  title: 'Artikel',
+  kicker: 'Pengalaman saya sebagai programmer.',
+  title: 'Karya saya',
   body: 'Bacaan tentang warna, tipografi, tata letak, animasi, dan kehidupan sebagai desainer yang berani menyuarakan ide.',
   searchLabel: 'Cari artikel',
   searchPlaceholder: 'Cari berdasarkan judul atau topik',

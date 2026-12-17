@@ -6,6 +6,7 @@
 */
 export const IMAGES = {
   portrait: '/images/portrait.webp',
+  jefri: '/images/jefri.webp',
   palms: '/images/palms.webp',
   // tiger: '/images/tiger.webp',
   flamingo: '/images/flamingo.webp',

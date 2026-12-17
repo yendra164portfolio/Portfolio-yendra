@@ -27,3 +27,4 @@ export function validateEnrol(input: { name?: unknown; email?: unknown; plan?: u
   if (!(PLAN_IDS as readonly string[]).includes(input.plan as string)) errors.plan = 'Pilih paket.'
   return errors
 }
+
