@@ -4,6 +4,7 @@ import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
 export default defineConfig({
+  base: process.env.GITHUB_PAGES ? '/Portfolio-yendra/' : '/',
   plugins: [react(), tailwindcss(), cloudflare()],
   server: { port: 5360, strictPort: false },
 })

@@ -1,6 +1,6 @@
 import { MotionConfig } from 'motion/react'
 import { useEffect } from 'react'
-import { BrowserRouter, Route, Routes, useLocation } from 'react-router'
+import { HashRouter, Route, Routes, useLocation } from 'react-router'
 
 import { Footer } from './components/Footer'
 import { Nav } from './components/Nav'
@@ -28,11 +28,18 @@ function ScrollToTop() {
 export function App() {
   return (
     <MotionConfig reducedMotion="user">
-      <BrowserRouter>
+      <HashRouter>
         <StoreProvider>
           <ToastProvider>
             <ScrollToTop />
-            <a href="#main" className="sr-only z-[100] rounded-[10px] bg-yellow px-4 py-2 font-bold text-night focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
+            <a
+              href="#main"
+              onClick={(event) => {
+                event.preventDefault()
+                document.getElementById('main')?.focus()
+              }}
+              className="sr-only z-[100] rounded-[10px] bg-yellow px-4 py-2 font-bold text-night focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+            >
               Lewati ke konten
             </a>
             <Nav />
@@ -53,7 +60,7 @@ export function App() {
             <Footer />
           </ToastProvider>
         </StoreProvider>
-      </BrowserRouter>
+      </HashRouter>
     </MotionConfig>
   )
 }
