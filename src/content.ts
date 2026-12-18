@@ -5,7 +5,7 @@ export const SITE = {
   tagline: 'Belajar untuk mencoba',
   teacher: 'Yendra kana',
   teacherFirst: 'Yendra',
-  email: 'yendra960@gmail.com',
+  email: 'yendra960@gmail.com', 
   year: 2026,
 }
 
@@ -19,7 +19,7 @@ export const NAV: { key: NavKey; label: string; to: string }[] = [
 ]
 
 export const HERO = {
-  title: ['Ini Yendra', 'Aku suka Perbaiki masalah.'],
+  title: ['Halo, aku Yendra', 'Saya suka memecahkan masalah.'],
   body: 'Saya sebagai seorang programmer yang berani. Saya suka membuat solusi yang inovatif dan memecahkan masalah.',
   ctaPrimary: 'Lihat keahlian',
   ctaSecondary: 'Lihat detail teknologi',
