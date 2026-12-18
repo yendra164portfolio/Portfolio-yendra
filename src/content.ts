@@ -20,7 +20,7 @@ export const NAV: { key: NavKey; label: string; to: string }[] = [
 
 export const HERO = {
   title: ['Ini Yendra', 'Aku suka Perbaiki masalah.'],
-  body: 'Saya sebagai seorang Web Developer yang berani. Saya suka membuat solusi yang inovatif dan memecahkan masalah.',
+  body: 'Saya sebagai seorang programmer yang berani. Saya suka membuat solusi yang inovatif dan memecahkan masalah.',
   ctaPrimary: 'Lihat keahlian',
   ctaSecondary: 'Lihat detail teknologi',
   notes: {
