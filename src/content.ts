@@ -2,7 +2,7 @@ import type { ImageKey } from './lib/images'
 
 export const SITE = {
   name: 'Yendra kana',
-  tagline: 'Pelajaran desain berani dari yendra',
+  tagline: 'Belajar untuk mencoba',
   teacher: 'Yendra kana',
   teacherFirst: 'Yendra',
   email: 'yendra960@gmail.com',
